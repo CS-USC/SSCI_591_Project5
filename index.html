@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html>
 <head>
@@ -16,12 +17,20 @@ body { margin: 0; padding: 0; }
 <script>
   const map = new mapboxgl.Map({
     accessToken: 'pk.eyJ1IjoiY3MtdXNjIiwiYSI6ImNteDZsMjk3bzAzY2YyenE1N2hkcDJhY3EifQ.J02piLMlzjKdD5Jhxwc8pg',
-    container: 'map', // container ID
-    center: [40.376, 49.89], // center viewport over Boston, MA, USA
-    style: 'mapbox://styles/cs-usc/cmx6maubh000x01sogtb82dyd',  // mapbox://styles/{username}/{style_id}
-    zoom: 7 // initial zoom level
+    container: 'map',
+    center: [49.89, 40.376], // Baku, Azerbaijan
+    style: 'mapbox://styles/cs-usc/cmx6maubh000x01sogtb82dyd',
+    zoom: 12
+  });
+
+  map.on('error', (e) => {
+    console.error(e.error);
+  });
+
+  map.on('style.load', () => {
+    console.log('Style successfully loaded');
+    console.log(map.getStyle());
   });
 </script>
-
 </body>
 </html>
