@@ -1,36 +1,34 @@
+const map = new mapboxgl.Map({
+  accessToken: 'pk.eyJ1IjoiY3MtdXNjIiwiYSI6ImNteDZsMjk3bzAzY2YyenE1N2hkcDJhY3EifQ.J02piLMlzjKdD5Jhxwc8pg',
+  container: 'map',
+  center: [49.89, 40.376],
+  style: 'mapbox://styles/cs-usc/cmx82rqdl00fz01svdpdsc3vh',
+  zoom: 12
+});
 
-<!DOCTYPE html>
-<html>
-<head>
-<meta charset="utf-8">
-<title>SSCI 591 Project 5: Using MapBox to Serve Data</title>
-<meta name="viewport" content="initial-scale=1,maximum-scale=1,user-scalable=no">
-<link href="https://api.mapbox.com/mapbox-gl-js/v3.15.0/mapbox-gl.css" rel="stylesheet">
-<script src="https://api.mapbox.com/mapbox-gl-js/v3.15.0/mapbox-gl.js"></script>
-<style>
-body { margin: 0; padding: 0; }
-#map { position: absolute; top: 0; bottom: 0; width: 100%; }
-</style>
-</head>
-<body>
-<div id="map"></div>
-<script>
-  const map = new mapboxgl.Map({
-    accessToken: 'pk.eyJ1IjoiY3MtdXNjIiwiYSI6ImNteDZsMjk3bzAzY2YyenE1N2hkcDJhY3EifQ.J02piLMlzjKdD5Jhxwc8pg',
-    container: 'map',
-    center: [49.89, 40.376], // Baku, Azerbaijan
-    style: 'mapbox://styles/cs-usc/cmx82rqdl00fz01svdpdsc3vh',
-    zoom: 12
-  });
+map.on('error', (e) => {
+  console.error("Mapbox error:", e.error);
+});
 
-  map.on('error', (e) => {
-    console.error(e.error);
-  });
+map.on('style.load', () => {
+  console.log("Style successfully loaded");
+  console.log("Style name:", map.getStyle().name);
+  console.log("Sources:", map.getStyle().sources);
+  console.table(map.getStyle().layers);
+});
 
-  map.on('style.load', () => {
-    console.log('Style successfully loaded');
-    console.log(map.getStyle());
-  });
-</script>
-</body>
-</html>
+map.once('idle', () => {
+  console.log("Map finished rendering");
+  console.log("All tiles loaded:", map.areTilesLoaded());
+
+  const layers = map.getStyle().layers;
+
+  console.table(layers.map(layer => ({
+    ID: layer.id,
+    Type: layer.type,
+    Source: layer.source,
+    Features: map.queryRenderedFeatures({
+      layers: [layer.id]
+    }).length
+  })));
+});
